@@ -1,0 +1,12 @@
+services:
+  resource-manager:
+    build: .
+    ports:
+      # ยังไม่มี auth → publish เฉพาะ localhost; เปลี่ยนเมื่อมี reverse proxy/login แล้ว
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - rm-data:/data
+    restart: unless-stopped
+
+volumes:
+  rm-data:
